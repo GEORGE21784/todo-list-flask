@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <section class="container-fuid">
+        
+        <nav class="navbar m-2">
+            <h1>{% block title %}Lista de tareas{% endblock %} </h1>
+            <a href="{{url_for('todo.create')}}" class="btn btn-success">Nuevo</a>
+        </nav>
+        
+        <table class="table">
+            
+            <thead>
+                <tr>
+                    <th class="col">Tareas</th>
+                    <th class="col">Estado</th>
+                    <th class="col" colspan="2">Opciones</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                {% for task in tasks %}
+                    <tr>
+                        <td>
+                            <h5>{{task.title}}</h5>
+                            <p> {{task.desc}} </p>
+                        </td>
+                        {% if task.state %}
+                            <td style="color:green">Completado</td>
+                        {% else %}
+                            <td style="color:red; font-style: italic">Sin completar</td>
+                        {% endif %}
+                        <td>
+                            <a href="{{url_for('todo.update', id=task.id)}}" class="btn btn-info btn-sm">Editar</a>
+                        </td>
+                        <td>
+                            <a href="{{url_for('todo.delete', id=task.id)}}" class="btn btn-danger btn-sm">Eliminar</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </section>
+{% endblock %}
